@@ -7,11 +7,11 @@ Servo myservo;
 // ==========================================
 const int trigTank  = A0;
 const int echoTank  = A1;
-const int emptyDist = 16;    // 8cm এর বেশি হলে পানি নেই
+const int emptyDist = 16;    
 
 const int trigFront = A2;
 const int echoFront = A3;
-const int safeDist  = 15;   // 15cm এর ভেতর বাধা থাকলে এড়াবে
+const int safeDist  = 15;  
 
 // ==========================================
 // 2. OTHER PINS
@@ -53,8 +53,8 @@ const int  fireStopDist            = 20;
 const int  SERVO_CENTER = 90;
 const int  SERVO_MIN    = 40;     
 const int  SERVO_MAX    = 140;    
-const int  SWEEP_STEP   = 1;      // সার্ভো স্মুথ করার জন্য কমানো হয়েছে
-const int  SWEEP_DELAY  = 12;     // সার্ভো স্মুথ করার জন্য কমানো হয়েছে
+const int  SWEEP_STEP   = 1;     
+const int  SWEEP_DELAY  = 12;     
 
 const unsigned long FIRE_CONFIRM_MS = 500;  
 const unsigned long GLITCH_MS       = 150;   
@@ -164,7 +164,7 @@ bool fireDetected() {
 }
 
 void updateTank(bool force) {
-  // FIX: পাম্প চলার সময় ট্যাংকের পানি নড়াচড়া করে, তাই তখন সেন্সর চেক করা বন্ধ।
+  
   if (pumpOn) return; 
 
   if (!force && millis() - lastTankRead < 500) return;
@@ -174,7 +174,7 @@ void updateTank(bool force) {
   bool low = (tankDist < 0) || (tankDist > emptyDist);  
 
   if (low) {
-    if (lowCnt < 5) lowCnt++; // 3 এর বদলে 5 করা হয়েছে সেন্সর স্ট্যাবল রাখতে
+    if (lowCnt < 5) lowCnt++; 
     okCnt = 0;
   } else {
     if (okCnt < 3) okCnt++;
@@ -380,7 +380,7 @@ void sprayOnce() {
 void handleFire() {
   stateName = "FIRE";
   stopMotors();
-  startBuzz(PAT_FIRE, true); // ফায়ার অ্যালার্ম বাজবে
+  startBuzz(PAT_FIRE, true); 
   Serial.println("!!! FIRE DETECTED !!!");
 
   bool L, M, R;
@@ -390,24 +390,24 @@ void handleFire() {
   if (M) {
     Serial.println("Action: Middle");
     forward();
-    waitMs(200);   // একটু সামনে এগিয়ে যাবে
+    waitMs(200);   
     stopMotors();
     
-    // আগুন এখনো আছে কি না ৫ বার চেক করার বদলে একবার চেক করলেই যথেষ্ট
+
     readFlames(L, M, R);
     if (M || L || R) {
       Serial.println("Water Flow (Middle)");
-      sprayOnce(); // এটি পাম্প (Low Trigger) অন করে সার্ভো ঘুরাবে
+      sprayOnce(); 
     }
   }
   // ================== LEFT ==================
   else if (L) {
     Serial.println("Action: Left");
     turnLeft();
-    waitMs(500);   // আপনার আগের কোডের মতো ৫০০ms বামে ঘুরবে
+    waitMs(500);   
     stopMotors();
 
-    // ঘুরে আসার পর স্প্রে করবে
+
     readFlames(L, M, R);
     if (M || L || R) {
       Serial.println("Water Flow (Left)");
@@ -418,10 +418,10 @@ void handleFire() {
   else if (R) {
     Serial.println("Action: Right");
     turnRight();
-    waitMs(500);   // আপনার আগের কোডের মতো ৫০০ms ডানে ঘুরবে
+    waitMs(500);   
     stopMotors();
 
-    // ঘুরে আসার পর স্প্রে করবে
+
     readFlames(L, M, R);
     if (M || L || R) {
       Serial.println("Water Flow (Right)");
@@ -429,7 +429,7 @@ void handleFire() {
     }
   }
 
-  // ফিনিশ অ্যাকশন (একটু ব্রেক নিয়ে আবার পেট্রল শুরু করবে)
+
   stopMotors();
   Serial.println("Action Finished");
   waitMs(1000); 
